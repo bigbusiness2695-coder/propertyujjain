@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://propertyujjain.com/sitemap.xml
+
+# Block admin or private areas if any (currently none)
+# Disallow: /admin/

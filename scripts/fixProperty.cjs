@@ -1,0 +1,65 @@
+const fs = require('fs');
+
+const propPath = 'src/pages/PropertyForSale.jsx';
+const lines = fs.readFileSync(propPath, 'utf-8').split('\n');
+
+const newLines = lines.slice(0, 188); // 1 to 188
+newLines.push(
+'            </section>',
+'',
+'            {/* ── MARKET INSIGHTS SECTION ── */}',
+'            <section className="section" aria-labelledby="market-insights-heading">',
+'                <div className="container" style={{ padding: \'0 16px\' }}>',
+'                    <AIFeaturedSnippet',
+'                        heading="Macro Market Insights: Ujjain Real Estate (2026)"',
+'                        content="Ujjain is arguably Central India\'s most explosive real estate market, structurally catapulted by a ₹20,000 Crore municipal infrastructure influx engineered specifically ahead of the massive Simhastha 2028 mega-event."',
+'                        keyFacts={[',
+'                            "Macro Appreciation: Across all asset classes, properties along the Indore-Ujjain highway corridor are compounding at 18-25% annually.",',
+'                            "Tourism Hyper-Growth: The ₹856 Crore Mahakal Lok corridor has permanently established Ujjain as a perennial, 365-day tourism powerhouse.",',
+'                            "Asset Diversity: The market offers diverse entry points—from ₹15L suburban plots to ₹3Cr+ elite bungalows in Vasant Vihar.",',
+'                            "Strategic Infrastructure: The finalized Indore-Ujjain Metro rail alignment is the primary catalyst dictating future commercial valuations."',
+'                        ]}',
+'                    />',
+'                </div>',
+'            </section>',
+'',
+'            {/* FAQs */}',
+'            <section className="section" aria-labelledby="faq-heading">',
+'                <div className="container">',
+'                    <header style={{ textAlign: \'center\', maxWidth: \'680px\', margin: \'0 auto 44px\' }}>',
+'                        <h2 id="faq-heading">FAQs — Property for Sale in Ujjain</h2>',
+'                        <div className="accent-line" style={{ margin: \'14px auto\' }} />',
+'                    </header>',
+'                    <div style={{ maxWidth: \'860px\', margin: \'0 auto\', display: \'flex\', flexDirection: \'column\', gap: \'14px\' }}>',
+'                        {faqs.map((faq, idx) => (',
+'                            <details key={idx} style={{ background: \'rgba(255,255,255,0.04)\', border: \'1px solid var(--border-light)\', borderRadius: \'12px\', padding: \'clamp(16px,3vw,26px)\' }}>',
+'                                <summary style={{ cursor: \'pointer\', listStyle: \'none\', fontWeight: \'600\', fontSize: \'clamp(0.9rem,2vw,1.02rem)\', color: \'var(--text-main)\', display: \'flex\', justifyContent: \'space-between\', alignItems: \'center\', userSelect: \'none\' }}>',
+'                                    {faq.question}<span aria-hidden="true" style={{ color: \'var(--accent)\', marginLeft: \'12px\', flexShrink: 0 }}>+</span>',
+'                                </summary>',
+'                                <p className="text-muted" style={{ lineHeight: \'1.85\', fontSize: \'0.93rem\', marginTop: \'12px\' }}>{faq.answer}</p>',
+'                            </details>',
+'                        ))}',
+'                    </div>',
+'                </div>',
+'            </section>',
+'',
+'            {/* CTA */}',
+'            <section style={{ background: \'var(--background)\', padding: \'clamp(48px,7vw,90px) 0\', textAlign: \'center\', borderTop: \'1px solid var(--border)\' }}>',
+'                <div className="container">',
+'                    <h2 style={{ marginBottom: \'14px\' }}>Find Your Ideal Property in Ujjain Today</h2>',
+'                    <p className="text-muted" style={{ maxWidth: \'600px\', margin: \'0 auto 32px\', lineHeight: \'1.8\' }}>',
+'                        Whether you want to buy property in Ujjain for self-use or investment, Rajendra Kumawat will shortlist verified options matching your budget within 24 hours.',
+'                    </p>',
+'                    <div style={{ display: \'flex\', gap: \'14px\', justifyContent: \'center\', flexWrap: \'wrap\' }}>',
+'                        <a href="tel:+919826644597" className="btn btn-primary"><Phone size={17} style={{ marginRight: \'8px\' }} /> Call Now</a>',
+'                        <Link to="/sell-property-ujjain" className="btn btn-outline" style={{ color: \'var(--accent)\', borderColor: \'var(--accent)\' }}>Want to Sell? →</Link>',
+'                    </div>',
+'                </div>',
+'            </section>',
+'        </>',
+'    );',
+'}'
+);
+
+fs.writeFileSync(propPath, newLines.join('\n'), 'utf-8');
+console.log('Fixed PropertyForSale.jsx');

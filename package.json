@@ -5,15 +5,78 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/generateSitemap.js && vite build",
+    "build:with-snap": "node scripts/generateSitemap.js && vite build && react-snap",
     "lint": "eslint .",
     "preview": "vite preview"
   },
+  "reactSnap": {
+    "source": "dist",
+    "minifyHtml": {
+      "collapseWhitespace": false,
+      "removeComments": false
+    },
+    "puppeteerArgs": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage"
+    ],
+    "puppeteerExecutablePath": "",
+    "include": [
+      "/",
+      "/property-for-sale-ujjain",
+      "/plot-for-sale-ujjain",
+      "/house-for-sale-ujjain",
+      "/flat-for-sale-ujjain",
+      "/commercial-property-ujjain",
+      "/sell-property-ujjain",
+      "/sell-plot-in-ujjain",
+      "/sell-house-in-ujjain",
+      "/sell-commercial-property-in-ujjain",
+      "/post-property-requirement-ujjain",
+      "/ujjain-property-rates",
+      "/ujjain-plot-rates",
+      "/ujjain-house-rates",
+      "/ujjain-flat-rates",
+      "/property-price-trend-ujjain-2020-2026",
+      "/colonies-in-ujjain",
+      "/colonies/vasant-vihar",
+      "/colonies/tirupati-silicon-city",
+      "/colonisers-in-ujjain",
+      "/property-dealers-ujjain",
+      "/construction-services-ujjain",
+      "/ujjain-real-estate-market-report-2026",
+      "/is-ujjain-good-for-property-investment",
+      "/ujjain-property-price-prediction-2030",
+      "/best-areas-to-invest-in-ujjain",
+      "/property-verification-checklist-ujjain",
+      "/areas/nanakheda",
+      "/areas/freeganj",
+      "/areas/dewas-road",
+      "/areas/agar-road",
+      "/areas/mahakal-area",
+      "/areas/indore-road",
+      "/areas/sethi-nagar",
+      "/areas/nagziri",
+      "/plots-in/nanakheda",
+      "/plots-in/freeganj",
+      "/plots-in/dewas-road",
+      "/houses-in/nanakheda",
+      "/houses-in/indore-road",
+      "/flats-in/nanakheda",
+      "/commercial-property-in/freeganj",
+      "/blog",
+      "/contact"
+    ]
+  },
   "dependencies": {
+    "framer-motion": "^12.34.4",
     "lucide-react": "^0.563.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.13.0"
+    "react-helmet-async": "^2.0.5",
+    "react-router-dom": "^7.13.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -24,6 +87,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "react-snap": "^1.23.0",
     "vite": "^7.2.4"
   }
 }

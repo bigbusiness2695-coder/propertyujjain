@@ -1,7 +1,8 @@
-import React from 'react';
+﻿import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import SchemaMarkup from '../components/SchemaMarkup';
+import AIFeaturedSnippet from '../components/AIFeaturedSnippet';
 import { colonies } from '../data/colonies';
 import { areas } from '../data/areas';
 import { MapPin, TrendingUp, Home, ArrowLeft, Phone } from 'lucide-react';
@@ -14,7 +15,7 @@ export default function Colony() {
         return (
             <div className="container section" style={{ textAlign: 'center' }}>
                 <h1>Colony Not Found</h1>
-                <p className="text-muted">The colony you're looking for doesn't exist.</p>
+                <p className="text-muted">The colony you\'re looking for doesn\'t exist.</p>
                 <Link to="/" className="btn btn-primary" style={{ marginTop: '24px' }}>
                     Back to Home
                 </Link>
@@ -76,19 +77,21 @@ export default function Colony() {
 
             {/* Hero Section */}
             <section style={{
-                background: `linear-gradient(135deg, rgba(26, 26, 46, 0.88) 0%, rgba(45, 45, 68, 0.82) 100%), url('https://placehold.co/1920x500/1a1a2e/c9a961?text=${colony.name}')`,
+                background: `linear-gradient(135deg, rgba(10, 10, 26, 0.85) 0%, rgba(10, 10, 26, 0.75) 100%), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop')`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                padding: '80px 0 60px',
-                color: 'white'
+                padding: '100px 0 80px',
+                color: 'white',
+                borderBottom: '1px solid var(--border)'
             }}>
                 <div className="container">
                     <div style={{ maxWidth: '800px' }}>
-                        <h1 style={{ color: 'white', marginBottom: '20px', fontSize: '3rem' }}>
+                        <h1 style={{ color: 'white', marginBottom: '24px', fontSize: '2.8rem', fontFamily: "'Cinzel', serif" }}>
                             {colony.name}
                         </h1>
+                        
 
-                        <p style={{ fontSize: '1.15rem', color: '#cbd5e1', marginBottom: '32px', lineHeight: '1.8' }}>
+                        <p style={{ fontSize: '1.25rem', color: '#94a3b8', marginBottom: '40px', lineHeight: '1.8' }}>
                             {colony.description}
                         </p>
 
@@ -97,8 +100,8 @@ export default function Colony() {
                                 <div style={{ fontSize: '0.85rem', marginBottom: '6px', color: '#9ca3af' }}>
                                     Price Range
                                 </div>
-                                <div style={{ fontSize: '1.6rem', fontWeight: '700', color: '#c9a961' }}>
-                                    ₹{colony.avgRate}/sqft
+                                <div style={{ fontSize: '1.8rem', fontWeight: '700', color: 'var(--accent)', fontFamily: "'Cinzel', serif" }}>
+                                    ₹{colony.avgRate}<span style={{ fontSize: '0.9rem', fontWeight: '400', color: '#64748b' }}>/sqft</span>
                                 </div>
                             </div>
                             {parentArea && (
@@ -127,11 +130,12 @@ export default function Colony() {
                             <div className="accent-line" style={{ marginBottom: '28px' }}></div>
 
                             <div style={{
-                                background: 'white',
-                                padding: '32px',
-                                borderRadius: '12px',
-                                border: '1px solid var(--border-light)',
-                                marginBottom: '32px'
+                                background: 'var(--surface)',
+                                padding: '40px',
+                                borderRadius: '24px',
+                                border: '1px solid var(--border)',
+                                marginBottom: '40px',
+                                backdropFilter: 'var(--glass-blur)'
                             }}>
                                 <p style={{ fontSize: '1.05rem', lineHeight: '1.9', color: 'var(--text-main)', marginBottom: '24px' }}>
                                     {colony.description}
@@ -229,33 +233,36 @@ export default function Colony() {
                         {/* Sidebar */}
                         <div>
                             <div style={{
-                                background: 'linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%)',
-                                padding: '32px',
-                                borderRadius: '12px',
+                                background: 'rgba(212, 175, 55, 0.05)',
+                                padding: '40px',
+                                borderRadius: '24px',
                                 color: 'white',
                                 position: 'sticky',
-                                top: '100px'
+                                top: '120px',
+                                border: '1px solid var(--border)',
+                                backdropFilter: 'var(--glass-blur)'
                             }}>
-                                <h4 style={{ color: 'white', marginBottom: '20px', fontSize: '1.3rem' }}>
-                                    Interested in this Colony?
+                                <h4 style={{ color: 'white', marginBottom: '20px', fontSize: '1.4rem', fontFamily: "'Cinzel', serif" }}>
+                                    Elite Consultation
                                 </h4>
-                                <p style={{ color: '#cbd5e1', marginBottom: '24px', lineHeight: '1.7' }}>
-                                    Get verified property listings and expert guidance for {colony.name}.
+                                <p style={{ color: '#94a3b8', marginBottom: '32px', lineHeight: '1.8' }}>
+                                    Connect with Rajendra Kumawat for verified property listings and expert guidance in {colony.name}.
                                 </p>
-                                <a href="tel:+919876543210" className="btn btn-primary" style={{
+                                <a href="tel:+919826644597" className="btn btn-primary" style={{
                                     width: '100%',
                                     justifyContent: 'center',
-                                    marginBottom: '16px'
+                                    marginBottom: '16px',
+                                    paddingSize: '16px'
                                 }}>
-                                    <Phone size={18} style={{ marginRight: '10px' }} /> Call Now
+                                    <Phone size={18} style={{ marginRight: '10px' }} /> Call: 98266 44597
                                 </a>
                                 <Link to="/contact" className="btn btn-outline" style={{
                                     width: '100%',
                                     justifyContent: 'center',
-                                    borderColor: 'white',
-                                    color: 'white'
+                                    color: 'white',
+                                    borderColor: 'rgba(255,255,255,0.2)'
                                 }}>
-                                    Contact Us
+                                    Contact Rajendra
                                 </Link>
 
                                 <div style={{
@@ -290,6 +297,54 @@ export default function Colony() {
                     </div>
                 </div>
             </section>
+            {/* dynamic FAQs */}
+            <section className="section" style={{ background: 'var(--surface)' }}>
+                <div className="container">
+                    <h2 style={{ textAlign: 'center', marginBottom: '14px' }}>FAQs  -  Property in {colony.name}</h2>
+                    <div className="accent-line" style={{ margin: '0 auto 40px' }} />
+                    <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        {[
+                            { q: `What is the current property rate in ${colony.name}?`, a: `The average property rate in ${colony.name} is currently ₹${colony.avgRate} per sqft. Rates can vary slightly based on plot corner positioning, park-facing advantage, and road width.` },
+                            { q: `Is ${colony.name} a legal, approved colony?`, a: `Yes, properties listed in ${colony.name} follow TNCP layouts and regulatory approvals required for safe, dispute-free ownership in Ujjain. ${colony.rera ? 'It is also RERA registered.' : ''}` },
+                            { q: `Can I get a home loan for a plot in ${colony.name}?`, a: `Yes. Since it is a legally recognized development, major banks including SBI, HDFC, and ICICI offer plot loans and home construction loans for properties in ${colony.name}.` },
+                            { q: `Why should I invest in ${colony.name} over other areas?`, a: `${colony.whyBuy} It represents a strong balance of current livability and future capital appreciation.` },
+                            { q: `What are the typical plot sizes available in ${colony.name}?`, a: `The typical plot sizes in this locality are ${colony.plotSizes || '1000 - 1500 sqft'}. This allows for both mid-sized family homes and larger premium bungalows.` },
+                            { q: `How is the connectivity from ${colony.name} to Mahakal Temple?`, a: `It features excellent road connectivity to the city core, ensuring you can reach Mahakal Temple and the railway station conveniently via main arterial routes.` },
+                            { q: `Are there schools and hospitals near ${colony.name}?`, a: `Yes, the colony\'s strategic placement in ${parentArea ? parentArea.name : 'Ujjain'} guarantees rapid access to top-tier educational institutions and multi-specialty hospitals within a 5-10 minute drive.` },
+                            { q: `Is it safe to buy resale property in ${colony.name}?`, a: `Buying resale is safe provided you conduct a 30-year title search to ensure clear ownership. PropertyUjjain assists in full legal verification for properties in this colony.` },
+                            { q: `Does ${colony.name} experience water-logging during monsoons?`, a: `No, this is a planned development with proper drainage infrastructure, ensuring streets remain clear and accessible during the Madhya Pradesh monsoon season.` },
+                            { q: `How do I book a unit or visit ${colony.name}?`, a: `You can contact Rajendra Kumawat at +91 98266 44597 to schedule a free site visit to ${colony.name} and explore current inventory.` }
+                        ].map((faq, idx) => (
+                            <details key={idx} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-light)', borderRadius: '12px', padding: '18px 24px' }}>
+                                <summary style={{ cursor: 'pointer', listStyle: 'none', fontWeight: '600', fontSize: 'clamp(0.88rem,2vw,1rem)', color: 'var(--text-main)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', userSelect: 'none' }}>
+                                    {faq.q}<span aria-hidden="true" style={{ color: 'var(--accent)', marginLeft: '12px', flexShrink: 0 }}>+</span>
+                                </summary>
+                                <p className="text-muted" style={{ lineHeight: '1.85', fontSize: '0.92rem', marginTop: '12px' }}>{faq.a}</p>
+                            </details>
+                        ))}
+                    </div>
+                </div>
+            </section>
+{/* ── MARKET INSIGHTS SECTION ── */}
+            <section className="section" aria-labelledby="market-insights-heading">
+                <div className="container" style={{ padding: '0 16px' }}>
+                    <AIFeaturedSnippet
+                            heading={`Market Insights: ${colony.name} Real Estate Profile`}
+                            content={`Positioned in a high-demand zone, ${colony.name} offers a strategic mix of residential comfort and investment potential. With current rates averaging ₹${colony.avgRate}/sqft and a stabilizing market trend, it is a prime target for buyers in the ${parentArea ? parentArea.name : 'Ujjain'} district.`}
+                            keyFacts={[
+                                `Average Rate: ₹${colony.avgRate} per sqft`,
+                                `Market Trend: ${colony.trend}`,
+                                `Key Benefit: ${colony.whyBuy.split('.')[0]}`,
+                                `Status: ${colony.rera ? 'RERA Registered' : 'TNCP Approved Layout'}`
+                            ]}
+                            dark={true}
+                        />
+                </div>
+            </section>
         </>
     );
 }
+
+
+
+

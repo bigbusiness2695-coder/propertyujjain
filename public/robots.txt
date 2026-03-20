@@ -1,9 +1,76 @@
-# https://www.robotstxt.org/robotstxt.html
+# PropertyUjjain.com — robots.txt
+# Last updated: 2026-03-14
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://propertyujjain.com/sitemap.xml
+# Block non-canonical / utility URLs
+Disallow: /*?*
+Disallow: /api/
+Disallow: /.vite/
+Disallow: /src/
 
-# Block admin or private areas if any (currently none)
-# Disallow: /admin/
+# Allow important assets explicitly
+Allow: /logo.png
+Allow: /favicon.svg
+Allow: /manifest.json
+Allow: /sitemap.xml
+Allow: /images/
+Allow: /public/
+
+# Googlebot — no crawl-delay (Google ignores it; use GSC instead)
+User-agent: Googlebot
+Allow: /
+
+# Googlebot-Image — allow all images
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /logo.png
+
+# Bingbot
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+# Block aggressive scrapers and bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# Sitemap declaration
+Sitemap: https://propertyujjain.com/sitemap.xml

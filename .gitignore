@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Archives / exports (keep repo clean)
+*.zip
+*.rar
+*.7z
+
+# Old experiments / unrelated projects
+weathered-credit-e930/
